@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WESTLIFE ULTRA QUEUE SYSTEM</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+:root{
+--gold:#ffcb73;
+--gold2:#ff8c00;
+--bg:#050505;
+}
+
+body{
+background:#000;
+font-family:'Poppins',sans-serif;
+overflow:hidden;
+height:100vh;
+color:#fff;
+position:relative;
+}
+
+/* BACKGROUND */
+.bg{
+position:fixed;
+inset:0;
+background:
+linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.92)),
+url('queue-bg.jpg');
+background-size:cover;
+background-position:center;
+animation:bgZoom 25s ease-in-out infinite alternate;
+z-index:-10;
+}
+
+@keyframes bgZoom{
+from{
+transform:scale(1);
+}
+to{
+transform:scale(1.12);
+}
+}
+
+/* CINEMATIC */
+body::after{
+content:'';
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at center,
+transparent 35%,
+rgba(0,0,0,.82));
+pointer-events:none;
+z-index:999;
+}
+
+/* PARTICLES */
+.particles{
+position:fixed;
+inset:0;
+overflow:hidden;
+z-index:-3;
+}
+
+.particles span{
+position:absolute;
+width:4px;
+height:4px;
+background:rgba(255,180,0,.9);
+border-radius:50%;
+animation:float 14s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) scale(0);
+opacity:0;
+}
+10%{
+opacity:1;
+}
+100%{
+transform:translateY(-10vh) scale(1.8);
+opacity:0;
+}
+}
+
+/* GLOW */
+.glow{
+position:absolute;
+border-radius:50%;
+filter:blur(120px);
+opacity:.4;
+z-index:-1;
+}
+
+.glow.one{
+width:350px;
+height:350px;
+background:orange;
+top:-100px;
+left:-100px;
+}
+
+.glow.two{
+width:300px;
+height:300px;
+background:red;
+bottom:-100px;
+right:-100px;
+}
+
+/* MAIN */
+.main{
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+/* CARD */
+.queue-box{
+width:100%;
+max-width:980px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.12);
+border-radius:45px;
+padding:65px 55px;
+position:relative;
+overflow:hidden;
+text-align:center;
+box-shadow:0 30px 100px rgba(0,0,0,.85);
+animation:fadeUp 1.2s ease;
+}
+
+.queue-box::before{
+content:'';
+position:absolute;
+width:220%;
+height:220%;
+background:linear-gradient(
+45deg,
+transparent,
+rgba(255,200,0,.12),
+transparent
+);
+top:-60%;
+left:-60%;
+animation:shine 8s linear infinite;
+}
+
+@keyframes shine{
+100%{
+transform:translateX(100%);
+}
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(80px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* LOGO */
+.logo{
+font-family:'Cinzel',serif;
+font-size:36px;
+font-weight:900;
+letter-spacing:5px;
+color:var(--gold);
+margin-bottom:20px;
+text-shadow:0 0 20px rgba(255,180,0,.6);
+}
+
+/* TITLE */
+.title{
+font-family:'Cinzel',serif;
+font-size:65px;
+line-height:1.1;
+margin-bottom:25px;
+background:linear-gradient(to bottom,#fff,var(--gold));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+text-shadow:0 0 40px rgba(255,180,0,.4);
+}
+
+.desc{
+font-size:18px;
+line-height:1.9;
+color:#ddd;
+max-width:760px;
+margin:auto;
+margin-bottom:45px;
+}
+
+/* LIVE STATUS */
+.live-status{
+display:inline-flex;
+align-items:center;
+gap:10px;
+padding:10px 22px;
+border-radius:50px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+margin-bottom:35px;
+font-size:14px;
+color:#ccc;
+}
+
+.live-dot{
+width:12px;
+height:12px;
+border-radius:50%;
+background:#00ff66;
+box-shadow:0 0 15px #00ff66;
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+50%{
+opacity:.3;
+}
+}
+
+/* QUEUE */
+.queue-number{
+font-size:120px;
+font-weight:800;
+color:var(--gold);
+text-shadow:
+0 0 15px rgba(255,180,0,.8),
+0 0 40px rgba(255,180,0,.7),
+0 0 80px rgba(255,180,0,.6);
+animation:pulse 2s infinite;
+margin-bottom:10px;
+}
+
+@keyframes pulse{
+0%{
+transform:scale(1);
+}
+50%{
+transform:scale(1.05);
+}
+100%{
+transform:scale(1);
+}
+}
+
+.queue-label{
+letter-spacing:6px;
+font-size:14px;
+color:#ccc;
+margin-bottom:40px;
+}
+
+/* PROGRESS */
+.progress-area{
+margin-bottom:45px;
+}
+
+.progress-top{
+display:flex;
+justify-content:space-between;
+margin-bottom:12px;
+font-size:14px;
+color:#ccc;
+}
+
+.progress{
+width:100%;
+height:24px;
+background:rgba(255,255,255,.08);
+border-radius:50px;
+overflow:hidden;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.progress-bar{
+height:100%;
+width:0%;
+border-radius:50px;
+background:linear-gradient(to right,var(--gold),var(--gold2));
+box-shadow:0 0 25px rgba(255,180,0,.9);
+transition:.3s;
+}
+
+/* STATUS */
+.status{
+font-size:18px;
+line-height:1.9;
+color:#ddd;
+margin-bottom:40px;
+}
+
+.status span{
+color:var(--gold);
+font-weight:700;
+}
+
+/* TIMER */
+.timer{
+display:flex;
+justify-content:center;
+gap:25px;
+flex-wrap:wrap;
+margin-bottom:40px;
+}
+
+.time-box{
+width:160px;
+height:160px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.1);
+border-radius:35px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+backdrop-filter:blur(10px);
+transition:.4s;
+}
+
+.time-box:hover{
+transform:translateY(-10px) scale(1.05);
+border-color:var(--gold);
+}
+
+.time-box h3{
+font-size:48px;
+color:var(--gold);
+}
+
+.time-box span{
+margin-top:10px;
+font-size:13px;
+letter-spacing:3px;
+color:#ccc;
+}
+
+/* BUTTON */
+.enter-btn{
+padding:20px 65px;
+border:none;
+border-radius:60px;
+font-size:18px;
+font-weight:700;
+cursor:pointer;
+background:linear-gradient(to right,var(--gold),var(--gold2));
+color:#000;
+transition:.4s;
+position:relative;
+overflow:hidden;
+box-shadow:0 18px 50px rgba(255,180,0,.45);
+}
+
+.enter-btn::before{
+content:'';
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,.45),
+transparent
+);
+transition:1s;
+}
+
+.enter-btn:hover::before{
+left:100%;
+}
+
+.enter-btn:hover{
+transform:translateY(-5px) scale(1.05);
+}
+
+/* FOOTER */
+.footer{
+margin-top:40px;
+font-size:13px;
+line-height:1.8;
+color:#888;
+}
+
+/* POPUP */
+#popupAccess{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.9);
+z-index:99999;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.popup-box{
+width:100%;
+max-width:550px;
+background:#111;
+padding:55px 45px;
+border-radius:40px;
+text-align:center;
+border:1px solid rgba(255,255,255,.1);
+box-shadow:0 25px 100px rgba(0,0,0,.9);
+animation:popup .8s ease;
+}
+
+@keyframes popup{
+from{
+opacity:0;
+transform:scale(.8);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+.popup-box h1{
+font-family:'Cinzel',serif;
+font-size:50px;
+color:var(--gold);
+margin-bottom:20px;
+}
+
+.popup-box p{
+line-height:1.9;
+color:#ddd;
+margin-bottom:35px;
+}
+
+.popup-btn{
+padding:18px 50px;
+border:none;
+border-radius:50px;
+font-weight:700;
+cursor:pointer;
+background:linear-gradient(to right,var(--gold),var(--gold2));
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+.title{
+font-size:42px;
+}
+
+.queue-number{
+font-size:80px;
+}
+
+.queue-box{
+padding:40px 25px;
+}
+
+.time-box{
+width:120px;
+height:120px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="particles" id="particles"></div>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<div class="main">
+
+<div class="queue-box">
+
+<div class="logo">
+WESTLIFE 25
+</div>
+
+<h1 class="title">
+THE ANNIVERSARY<br>
+WORLD TOUR
+</h1>
+
+<p class="desc">
+You are currently in the official WESTLIFE priority queue room.
+Please keep this page open while the system prepares your ticket access.
+</p>
+
+<div class="live-status">
+<div class="live-dot"></div>
+LIVE QUEUE SYSTEM ACTIVE
+</div>
+
+<div class="queue-number">
+#4015
+</div>
+
+<div class="queue-label">
+YOUR QUEUE NUMBER
+</div>
+
+<div class="progress-area">
+
+<div class="progress-top">
+<span>QUEUE PROGRESS</span>
+<span id="progressText">0%</span>
+</div>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+</div>
+
+<div class="status">
+Estimated waiting time:
+<span>30 Minutes</span>
+<br>
+<small style="color:#888;">
+Server preparing secure access...
+</small>
+</div>
+
+<div class="timer">
+
+<div class="time-box">
+<h3 id="minutes">30</h3>
+<span>MINUTES</span>
+</div>
+
+<div class="time-box">
+<h3 id="seconds">00</h3>
+<span>SECONDS</span>
+</div>
+
+</div>
+
+<button class="enter-btn">
+WAITING FOR ACCESS
+</button>
+
+<div class="footer">
+© 2027 WESTLIFE THE ANNIVERSARY WORLD TOUR<br>
+Official Queue System — Please do not refresh this page
+</div>
+
+</div>
+
+</div>
+
+<!-- POPUP -->
+<div id="popupAccess">
+
+<div class="popup-box">
+
+<h1>
+ACCESS GRANTED
+</h1>
+
+<p>
+Your queue has successfully passed verification.
+You can now enter the official WESTLIFE ticket purchase page.
+</p>
+
+<button class="popup-btn">
+ENTER NOW
+</button>
+
+</div>
+
+</div>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+<source src="bg-music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* PARTICLES */
+const particles = document.getElementById("particles");
+
+for(let i=0;i<220;i++){
+
+const span = document.createElement("span");
+
+span.style.left = Math.random()*100 + "vw";
+span.style.animationDuration = (Math.random()*10+5)+"s";
+span.style.animationDelay = Math.random()*5+"s";
+span.style.opacity = Math.random();
+
+particles.appendChild(span);
+
+}
+
+/* FAKE TIMER */
+/* TAMPILAN 30 MENIT */
+/* ASLI 180 MENIT */
+
+let fakeMinutes = 30;
+let fakeSeconds = 0;
+
+let totalFake = fakeMinutes * 60;
+let currentFake = totalFake;
+
+const progressBar = document.getElementById("progressBar");
+const progressText = document.getElementById("progressText");
+
+const minEl = document.getElementById("minutes");
+const secEl = document.getElementById("seconds");
+
+const timer = setInterval(()=>{
+
+if(currentFake <= 0){
+
+clearInterval(timer);
+
+document.getElementById("popupAccess").style.display = "flex";
+
+return;
+
+}
+
+currentFake--;
+
+let m = Math.floor(currentFake/60);
+let s = currentFake%60;
+
+minEl.innerHTML = String(m).padStart(2,'0');
+secEl.innerHTML = String(s).padStart(2,'0');
+
+let progress = ((totalFake-currentFake)/totalFake)*100;
+
+progressBar.style.width = progress + "%";
+progressText.innerHTML = Math.floor(progress) + "%";
+
+},1000);
+
+/* GLOW FOLLOW */
+window.addEventListener("mousemove",(e)=>{
+
+const x = e.clientX/window.innerWidth;
+const y = e.clientY/window.innerHeight;
+
+document.querySelector(".glow.one").style.transform =
+`translate(${x*40}px,${y*40}px)`;
+
+document.querySelector(".glow.two").style.transform =
+`translate(-${x*40}px,-${y*40}px)`;
+
+});
+
+</script>
+
+</body>
+</html>
